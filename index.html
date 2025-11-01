@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacopo Rodighiero - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .heading-font {
+            font-family: 'Josefin Sans', sans-serif;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #0f1419 100%);
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+        }
+
+        .halo::before,
+        .halo::after {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+        }
+
+        .halo::before {
+            animation: growPulse 20s ease-out infinite;
+            transition: box-shadow 3s ease-in-out;
+        }
+
+        .halo::after {
+            animation: growPulse 20s ease-out infinite;
+            animation-delay: 10s;
+            transition: box-shadow 3s ease-in-out;
+        }
+
+        @keyframes growPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(10) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .link-hover::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #F9F9F9;
+            transition: width 0.3s ease;
+        }
+
+        .link-hover:hover::after {
+            width: 100%;
+        }
+
+        .link-hover:hover {
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .text-color {
+            color: #F9F9F9;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .profile-image {
+                width: 280px;
+                height: 280px;
+            }
+        }
+
+        .typewriter-char {
+            opacity: 0;
+            display: inline-block;
+        }
+
+        .reveal-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1000;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .reveal-overlay.slide-out {
+            transform: translateX(100%);
+        }
+    </style>
+    <script>
+        const colors = [
+            { inner: 'rgba(20, 50, 80, 0.8)', mid: 'rgba(10, 80, 100, 0.5)', outer: 'rgba(40, 100, 60, 0.3)' },
+            { inner: 'rgba(30, 80, 60, 0.8)', mid: 'rgba(40, 100, 60, 0.5)', outer: 'rgba(20, 60, 80, 0.3)' },
+            { inner: 'rgba(70, 30, 90, 0.8)', mid: 'rgba(90, 40, 110, 0.5)', outer: 'rgba(50, 20, 70, 0.3)' },
+            { inner: 'rgba(80, 40, 20, 0.8)', mid: 'rgba(100, 50, 30, 0.5)', outer: 'rgba(60, 30, 15, 0.3)' },
+            { inner: 'rgba(90, 20, 60, 0.8)', mid: 'rgba(110, 30, 80, 0.5)', outer: 'rgba(70, 15, 50, 0.3)' },
+            { inner: 'rgba(20, 70, 90, 0.8)', mid: 'rgba(30, 90, 110, 0.5)', outer: 'rgba(15, 50, 70, 0.3)' },
+            { inner: 'rgba(40, 20, 70, 0.8)', mid: 'rgba(60, 30, 90, 0.5)', outer: 'rgba(30, 15, 50, 0.3)' },
+            { inner: 'rgba(60, 80, 30, 0.8)', mid: 'rgba(80, 100, 40, 0.5)', outer: 'rgba(40, 60, 20, 0.3)' },
+            { inner: 'rgba(80, 20, 40, 0.8)', mid: 'rgba(100, 30, 50, 0.5)', outer: 'rgba(60, 15, 30, 0.3)' },
+        ];
+
+        function getRandomColor() {
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function updateHaloColor() {
+            const halo = document.querySelector('.halo');
+            const color = getRandomColor();
+            const boxShadow = `0px 0px 120px 40px ${color.inner}, 0px 0px 180px 60px ${color.mid}, 0px 0px 240px 80px ${color.outer}`;
+            
+            const before = window.getComputedStyle(halo, '::before');
+            const after = window.getComputedStyle(halo, '::after');
+            
+            halo.style.setProperty('--before-shadow', boxShadow);
+            halo.style.setProperty('--after-shadow', `inset ${boxShadow}`);
+        }
+
+        function typewriterEffect() {
+            const subtitle = document.querySelector('.subtitle');
+            const text = 'Full Stack Developer';
+            subtitle.textContent = '';
+            
+            text.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.className = 'typewriter-char';
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                subtitle.appendChild(span);
+            });
+
+            const chars = subtitle.querySelectorAll('.typewriter-char');
+            let delay = 0;
+            
+            chars.forEach((char, index) => {
+                const randomDelay = 300 + Math.random() * 500;
+                delay += randomDelay;
+                
+                setTimeout(() => {
+                    char.style.opacity = '1';
+                    char.style.transition = 'opacity 0.1s ease-in';
+                }, delay);
+            });
+        }
+
+        function createRevealOverlays() {
+            const allColors = [
+                'rgba(70, 30, 90, 0.95)',
+                'rgba(80, 40, 20, 0.95)',
+                'rgba(20, 70, 90, 0.95)',
+                'rgba(90, 20, 60, 0.95)',
+                'rgba(60, 80, 30, 0.95)',
+                'rgba(40, 20, 70, 0.95)',
+                'rgba(30, 80, 60, 0.95)'
+            ];
+
+            const shuffled = [...allColors].sort(() => Math.random() - 0.5);
+            const selectedColors = shuffled.slice(0, 4);
+
+            selectedColors.forEach((color, index) => {
+                const overlay = document.createElement('div');
+                overlay.className = 'reveal-overlay';
+                overlay.style.backgroundColor = color;
+                overlay.style.zIndex = 1000 + (3 - index);
+                document.body.appendChild(overlay);
+
+                setTimeout(() => {
+                    overlay.classList.add('slide-out');
+                    setTimeout(() => {
+                        overlay.remove();
+                    }, 800);
+                }, 500 + (index * 200));
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            style.textContent = `
+                .halo::before {
+                    box-shadow: var(--before-shadow, 0px 0px 120px 40px rgba(20, 50, 80, 0.8), 0px 0px 180px 60px rgba(10, 80, 100, 0.5), 0px 0px 240px 80px rgba(40, 100, 60, 0.3));
+                }
+                .halo::after {
+                    box-shadow: var(--after-shadow, inset 0px 0px 120px 40px rgba(30, 80, 60, 0.7), inset 0px 0px 180px 60px rgba(20, 60, 80, 0.4));
+                }
+            `;
+            document.head.appendChild(style);
+            
+            updateHaloColor();
+            setInterval(updateHaloColor, 4000);
+            
+            createRevealOverlays();
+            typewriterEffect();
+        });
+    </script>
+</head>
+<body class="text-color">
+    <div class="background-container">
+        <div class="halo"></div>
+    </div>
+
+    <div class="content-wrapper min-h-screen flex items-center justify-center px-6 py-12">
+        <div class="max-w-4xl w-full">
+            <!-- Header Section -->
+            <div class="text-center mb-4 md:mb-6">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+                    Jacopo Rodighiero
+                </h1>
+                <h2 class="subtitle text-2xl md:text-3xl font-light mb-4 tracking-wide">
+                    Full Stack Developer
+                </h2>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="flex justify-center mb-6">
+                <img src="https://thisisjacopo.com/content/profile.jpg" 
+                     alt="Jacopo Rodighiero" 
+                     class="profile-image"
+                     onerror="this.style.display='none'">
+            </div>
+
+            <div class="space-y-6 mb-12 text-center md:text-left">
+                <p class="text-base md:text-lg leading-relaxed">
+                    I am a full stack engineer with a passion for turning bold ideas into software and products, with experience points in SaaS companies, from startups to businesses.
+                </p>
+                <p class="text-base md:text-lg leading-relaxed">
+                    I am at my best in adaptable and team-oriented environments, where challenges and ideas are on the daily menu and where cross department collaboration and sharing the work between teams is encouraged.
+                </p>
+            </div>
+
+            <div class="space-y-4 mb-12 text-center md:text-left">
+                <p class="text-base md:text-lg">
+                    <span class="font-semibold heading-font">I speak:</span> Javascript & Python.
+                </p>
+                <p class="text-base md:text-lg">
+                    <span class="font-semibold heading-font">I Stack:</span> React, Node, Express, Django, NEST, FastAPI, MongoDB, GCP, SQL, Tailwind, Git, Github, Gitlab.
+                </p>
+                <p class="text-base md:text-lg">
+                    <span class="font-semibold heading-font">I like:</span> Traveling, Boxing, Skateboarding, Golf, Watches, Food.
+                </p>
+            </div>
+
+            <div class="flex justify-center gap-8 text-lg md:text-xl mb-12">
+                <a href="https://www.linkedin.com/in/jacoporodighiero/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="link-hover heading-font font-semibold">
+                    LinkedIn
+                </a>
+                <a href="https://github.com/jacopo-dev-mgmt" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="link-hover heading-font font-semibold">
+                    GitHub
+                </a>
+                <a href="https://thisisjacopo.com/content/Jacopo_Rodighiero_CV.pdf" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="link-hover heading-font font-semibold">
+                    Download CV
+                </a>
+            </div>
+
+            <div class="mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold mb-8 text-center heading-font">Projects</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="https://exerciseai-7b5dca9687c2.herokuapp.com" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="project-card p-6 rounded-lg">
+                        <h4 class="text-xl font-semibold mb-2 heading-font">ExerciseAI</h4>
+                        <p class="text-sm opacity-80">AI-powered exercise platform</p>
+                    </a>
+                    
+                    <a href="https://lavika-frontend-3925f7711776.herokuapp.com" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="project-card p-6 rounded-lg">
+                        <h4 class="text-xl font-semibold mb-2 heading-font">Lavika</h4>
+                        <p class="text-sm opacity-80">Modern web application</p>
+                    </a>
+                    
+                    <a href="https://exoplaneting.web.app/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="project-card p-6 rounded-lg">
+                        <h4 class="text-xl font-semibold mb-2 heading-font">Exoplaneting</h4>
+                        <p class="text-sm opacity-80">Space exploration tool</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
